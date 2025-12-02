@@ -1,0 +1,215 @@
+
+        @import url('https://fonts.googleapis.com/css2?family=Tajawal:wght@400;500;700;900&display=swap');
+        
+        :root {
+            --primary: #39d139;
+            --primary-dark: #49d449;
+            --secondary: #34495e;
+            --light: #ecf0f1;
+            --dark: #2c3e50;
+            --danger: #e74c3c;
+            --warning: #f39c12;
+        }
+        
+        body {
+            font-family: 'Tajawal', sans-serif;
+            background-color: #f7fafc;
+        }
+        
+        .sidebar {
+            transition: all 0.3s ease;
+            overflow-y: auto;
+            -webkit-overflow-scrolling: touch;
+        }
+
+        /* Desktop and tablet styles */
+        @media (min-width: 768px) {
+            .sidebar:not(.collapsed) {
+                width: 16rem;
+            }
+            
+            .sidebar.collapsed {
+                width: 4rem;
+                overflow: hidden;
+            }
+
+            .sidebar.collapsed .nav-item-text,
+            .sidebar.collapsed .user-info,
+            .sidebar.collapsed .quick-help {
+                opacity: 0;
+                width: 0;
+                height: 0;
+                margin: 0;
+                padding: 0;
+                visibility: hidden;
+                transition: all 0.3s ease;
+            }
+
+            .sidebar.collapsed .nav-item i {
+                margin-left: 0;
+                margin-right: 0;
+            }
+
+            .sidebar.collapsed .nav-item {
+                justify-content: center;
+                padding-left: 0;
+                padding-right: 0;
+            }
+        }
+
+        /* Mobile styles - Enhanced */
+        @media (max-width: 767px) {
+            html {
+                -webkit-text-size-adjust: 100%;
+                -ms-text-size-adjust: 100%;
+                touch-action: manipulation;
+                overflow-x: hidden;
+                width: 100%;
+                height: 100%;
+            }
+            
+            body {
+                overflow-x: hidden;
+                width: 100%;
+                min-height: 100%;
+                -webkit-overflow-scrolling: touch;
+                overscroll-behavior-y: none;
+            }
+            
+            .sidebar {
+                position: fixed;
+                width: 85%;
+                right: -100%;
+                top: 0;
+                height: 100vh;
+                z-index: 1000;
+                transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+                will-change: transform;
+                backface-visibility: hidden;
+                transform: translateZ(0);
+                -webkit-overflow-scrolling: touch;
+                overflow-y: auto;
+            }
+            
+            .sidebar.open {
+                right: 0;
+                transform: translateX(-100%);
+                box-shadow: -5px 0 15px rgba(0,0,0,0.1);
+            }
+            
+            /* Prevent layout shifts */
+            #app {
+                position: relative;
+                overflow: hidden;
+            }
+            
+            /* Better tap targets */
+            button, a, [role="button"] {
+                min-width: 44px;
+                min-height: 44px;
+            }
+            
+            /* Disable zoom on inputs */
+            input, select, textarea {
+                font-size: 16px !important;
+                touch-action: manipulation;
+            }
+            
+            /* Better scrolling */
+            .overflow-x-auto {
+                -webkit-overflow-scrolling: touch;
+            }
+            
+            /* Hide desktop toggle on mobile */
+            #desktop-sidebar-toggle {
+                display: none !important;
+            }
+        }
+        
+        .sidebar:hover {
+            box-shadow: 0 10px 25px rgba(0, 0, 0, 0.1);
+        }
+        
+        /* Prevent unwanted mobile behaviors */
+        * {
+            -webkit-tap-highlight-color: transparent;
+            -webkit-touch-callout: none;
+        }
+        
+        /* Better scrolling experience */
+        html {
+            scroll-behavior: smooth;
+            overscroll-behavior-y: contain;
+            height: 100%;
+        }
+        
+        /* Fix for iOS viewport height */
+        @supports (-webkit-touch-callout: none) {
+            .h-screen {
+                height: -webkit-fill-available !important;
+            }
+            body {
+                overscroll-behavior-y: none;
+            }
+        }
+        
+        .card {
+            transition: all 0.3s ease;
+            transform: translateY(0);
+        }
+        
+        .card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 20px rgba(0, 0, 0, 0.1);
+        }
+        
+        .btn-primary {
+            background-color: var(--primary);
+            transition: all 0.3s ease;
+        }
+        
+        .btn-primary:hover {
+            background-color: var(--primary-dark);
+            transform: translateY(-2px);
+        }
+        
+        .chat-bubble {
+            animation: pulse 2s infinite;
+        }
+        
+        @keyframes pulse {
+            0% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0.7);
+            }
+            70% {
+                box-shadow: 0 0 0 10px rgba(46, 204, 113, 0);
+            }
+            100% {
+                box-shadow: 0 0 0 0 rgba(46, 204, 113, 0);
+            }
+        }
+        
+        .floating {
+            animation: floating 3s ease-in-out infinite;
+        }
+        
+        @keyframes floating {
+            0% { transform: translateY(0px); }
+            50% { transform: translateY(-10px); }
+            100% { transform: translateY(0px); }
+        }
+        
+        .slide-in {
+            animation: slideIn 0.5s ease-out forwards;
+        }
+        
+        @keyframes slideIn {
+            from {
+                opacity: 0;
+                transform: translateX(50px);
+            }
+            to {
+                opacity: 1;
+                transform: translateX(0);
+            }
+        }
